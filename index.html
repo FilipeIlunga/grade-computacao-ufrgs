@@ -25,8 +25,17 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .bar .w{display:flex;gap:12px;align-items:flex-start}
 #info{flex:1;min-height:3em}
 .leg{font-size:14px;color:var(--soft);margin:2px 0 0}
-.leg b{font-weight:600}
-.req{color:var(--req)}.lib{color:var(--lib)}
+.logo{display:block;height:36px;width:auto;margin:0 0 16px}
+.legenda{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;padding:0;margin:6px 0 0;font-size:14px;color:var(--soft)}
+.legenda li{display:flex;align-items:center;gap:6px}
+.legenda svg{width:28px;min-width:0;height:16px}
+.legenda rect{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+.legenda .s-me rect{fill:var(--ink)}
+.legenda .s-up rect{stroke:var(--req);stroke-width:2.4}
+.legenda .s-dn rect{stroke:var(--lib);stroke-width:2.4}
+.legenda .s-el rect{stroke-dasharray:4 3}
+#tip{position:absolute;z-index:3;max-width:280px;padding:6px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:4px;font-size:14px;line-height:1.35;pointer-events:none}
+#tip small{display:block;color:var(--soft);font-size:12px}
 .scroll{overflow-x:auto;margin:12px 0 8px}
 svg{display:block;width:100%;min-width:680px;height:auto}
 .nd{cursor:pointer;outline:none}
@@ -54,6 +63,7 @@ footer a{color:inherit}
 </head>
 <body>
 <header class="w">
+<picture><source srcset="logo-ufrgs-branco.svg" media="(prefers-color-scheme: dark)"><img class="logo" src="logo-ufrgs.svg" alt="UFRGS" width="193" height="36"></picture>
 <h1>Pré-requisitos das disciplinas</h1>
 <p>Computação na UFRGS. Obrigatórias por etapa e, abaixo, as eletivas. Toque numa disciplina para ver a cadeia dela.</p>
 <div class="tools">
@@ -64,7 +74,13 @@ footer a{color:inherit}
 </div>
 </header>
 <div class="bar"><div class="w">
-<div><div id="info"></div><p class="leg">Selecionada em preto, <b class="req">o que ela exige</b> e <b class="lib">o que ela libera</b>. Borda tracejada: eletiva.</p></div>
+<div><div id="info"></div>
+<ul class="legenda" aria-label="Legenda">
+<li><svg class="s-me" viewBox="0 0 28 16" aria-hidden="true"><rect x="1" y="1" width="26" height="14" rx="2"/></svg>Selecionada</li>
+<li><svg class="s-up" viewBox="0 0 28 16" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="13" rx="2"/></svg>O que ela exige</li>
+<li><svg class="s-dn" viewBox="0 0 28 16" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="13" rx="2"/></svg>O que ela libera</li>
+<li><svg class="s-el" viewBox="0 0 28 16" aria-hidden="true"><rect x="1" y="1" width="26" height="14" rx="2"/></svg>Eletiva</li>
+</ul></div>
 <button type="button" id="clr">Limpar</button>
 </div></div>
 <main class="w">
@@ -72,7 +88,8 @@ footer a{color:inherit}
 <p id="nota" class="leg"></p>
 <div id="lv"><h2>Eletivas sem pré-requisito</h2><ul id="livres"></ul></div>
 </main>
-<footer><div class="w" id="fonte"></div></footer>
+<footer><div class="w"><p id="fonte"></p><p>Página não oficial, feita a partir da grade pública da UFRGS.</p></div></footer>
+<div id="tip" hidden></div>
 <script>
 {
 const C={
@@ -254,12 +271,12 @@ g.setAttribute('viewBox',`0 0 680 ${y-10}`);
 Object.values(N).forEach(n=>n.p.forEach(p=>{if(!pos[p])return;const a=pos[p],b=pos[n.id],x1=a.x+W/2,y1=a.y+a.h,x2=b.x+W/2,y2=b.y,m=Math.max(20,Math.min(60,(y2-y1)/2));
 const el=n.el||N[p].el;edges.push({f:p,t:n.id,el,e:mk('path',{d:`M${x1} ${y1}C${x1} ${y1+m},${x2} ${y2-m},${x2} ${y2}`,'class':'ed'+(el?' x':'')},eg)})}));
 Object.values(N).forEach(n=>{const p=pos[n.id],gg=mk('g',{'class':'nd'+(n.el?' el':''),tabindex:0,role:'button','aria-label':n.nome},ng);
-mk('title',{},gg).textContent=n.nome;
 mk('rect',{x:p.x,y:p.y,width:W,height:p.h,rx:3},gg);
 if(n.el){const ls=wrap(n.nome,16);ls.forEach((l,i)=>mk('text',{x:p.x+W/2,y:p.y+(ls.length===1?19:13+i*14),'text-anchor':'middle','dominant-baseline':'central','class':'e'},gg).textContent=l);
 mk('text',{x:p.x+W/2,y:p.y+43,'text-anchor':'middle','dominant-baseline':'central','class':'b'},gg).textContent=n.id}
 else{mk('text',{x:p.x+W/2,y:p.y+19,'text-anchor':'middle','dominant-baseline':'central','class':'a'},gg).textContent=n.lab;
 mk('text',{x:p.x+W/2,y:p.y+35,'text-anchor':'middle','dominant-baseline':'central','class':'b'},gg).textContent=code(n.id)}
+gg.addEventListener('pointerenter',ev=>showTip(n,ev));gg.addEventListener('pointermove',moveTip);gg.addEventListener('pointerleave',hideTip);
 gg.addEventListener('click',()=>sel(n.id));gg.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();sel(n.id)}});nodes[n.id]=gg});
 info.textContent=IDLE;
 document.getElementById('nota').textContent=c.nota;
@@ -272,6 +289,10 @@ for(const k in C)document.getElementById('t-'+k).setAttribute('aria-pressed',k==
 const t=document.getElementById('tgl');t.setAttribute('aria-pressed',showE);t.textContent=showE?'Eletivas visíveis':'Eletivas escondidas';
 document.title='Pré-requisitos: '+c.nome+' (UFRGS)';
 }
+const tip=document.getElementById('tip');
+function showTip(n,ev){if(ev.pointerType==='touch')return;tip.textContent=n.nome;const s=document.createElement('small');s.textContent=code(n.id)+(n.el?' · eletiva':' · etapa '+n.et);tip.appendChild(s);tip.hidden=false;moveTip(ev)}
+function moveTip(ev){const r=tip.getBoundingClientRect(),x=Math.min(ev.pageX+14,scrollX+document.documentElement.clientWidth-r.width-8);tip.style.left=x+'px';tip.style.top=(ev.pageY+18)+'px'}
+function hideTip(){tip.hidden=true}
 const anc=c=>{const s=new Set(),st=[c];while(st.length)N[st.pop()].p.forEach(p=>{if(N[p]&&!s.has(p)){s.add(p);st.push(p)}});return s};
 const des=c=>{const s=new Set(),st=[c],all=Object.values(N);while(st.length){const x=st.pop();all.forEach(n=>{if(n.p.includes(x)&&!s.has(n.id)){s.add(n.id);st.push(n.id)}})}return s};
 function clear(){cur=null;for(const k in nodes)nodes[k].setAttribute('class','nd'+(N[k].el?' el':''));edges.forEach(e=>e.e.setAttribute('class','ed'+(e.el?' x':'')));info.textContent=IDLE}
