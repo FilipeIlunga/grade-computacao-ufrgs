@@ -4,59 +4,80 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pré-requisitos: Computação na UFRGS</title>
-<meta name="description" content="Pré-requisitos das disciplinas obrigatórias de Ciência da Computação e Engenharia de Computação da UFRGS, por etapa.">
+<meta name="description" content="Pré-requisitos das disciplinas obrigatórias e eletivas de Ciência da Computação e Engenharia de Computação da UFRGS.">
 <style>
-:root{color-scheme:light dark;--bg:#fff;--ink:#111;--soft:#555;--rule:#ccc;--req:#b3261e;--lib:#1a56c4}
-@media(prefers-color-scheme:dark){:root{--bg:#121212;--ink:#eee;--soft:#aaa;--rule:#444;--req:#ff7b72;--lib:#79a8ff}}
+:root{color-scheme:light dark;--bg:#fff;--ink:#111;--soft:#555;--rule:#ccc;--btn:#f2f2f2;--req:#b3261e;--lib:#1a56c4}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--ink:#eee;--soft:#aaa;--rule:#444;--btn:#262626;--req:#ff7b72;--lib:#79a8ff}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .w{max-width:960px;margin:0 auto;padding:0 16px}
-header{padding:24px 0 8px}
+header{padding:24px 0 12px}
 h1{font-size:26px;line-height:1.2;margin:0 0 4px}
+h2{font-size:18px;margin:24px 0 8px}
 header p{margin:0;color:var(--soft)}
-nav{display:flex;gap:24px;border-bottom:1px solid var(--rule);margin-top:16px}
-nav a{color:var(--soft);text-decoration:none;padding:8px 0;border-bottom:2px solid transparent;margin-bottom:-1px}
-nav a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button{font:inherit;font-size:15px;min-height:40px;padding:0 16px;border:1px solid var(--ink);border-radius:6px;background:var(--btn);color:var(--ink);cursor:pointer}
+button:hover{background:var(--rule)}
+button:focus-visible{outline:2px solid var(--lib);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sep{flex:1}
 .bar{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--rule);padding:10px 0;z-index:1}
-#info{min-height:3em}
-.leg{font-size:14px;color:var(--soft);margin:4px 0 0}
+.bar .w{display:flex;gap:12px;align-items:flex-start}
+#info{flex:1;min-height:3em}
+.leg{font-size:14px;color:var(--soft);margin:2px 0 0}
 .leg b{font-weight:600}
 .req{color:var(--req)}.lib{color:var(--lib)}
-#clr{font:inherit;font-size:14px;background:none;border:0;padding:0 0 0 8px;color:var(--ink);text-decoration:underline;cursor:pointer}
-.scroll{overflow-x:auto;margin:12px 0 24px}
+.scroll{overflow-x:auto;margin:12px 0 8px}
 svg{display:block;width:100%;min-width:680px;height:auto}
 .nd{cursor:pointer;outline:none}
 .nd rect{fill:var(--bg);stroke:var(--ink);stroke-width:1}
-.nd .a{font:600 12.5px system-ui,sans-serif;fill:var(--ink)}
-.nd .b{font:11px system-ui,sans-serif;fill:var(--soft)}
+.nd.el rect{stroke-dasharray:4 3}
+.nd text{fill:var(--ink);font-family:system-ui,sans-serif}
+.nd .a{font-weight:600;font-size:12.5px}
+.nd .e{font-size:11px}
+.nd .b{font-size:11px;fill:var(--soft)}
 .nd:focus-visible rect{stroke-width:3}
-.nd.me rect{fill:var(--ink)}.nd.me .a,.nd.me .b{fill:var(--bg)}
-.nd.up rect{stroke:var(--req);stroke-width:2.5}
-.nd.dn rect{stroke:var(--lib);stroke-width:2.5}
+.nd.me rect{fill:var(--ink)}.nd.me text{fill:var(--bg)}
+.nd.up rect{stroke:var(--req);stroke-width:2.5;stroke-dasharray:none}
+.nd.dn rect{stroke:var(--lib);stroke-width:2.5;stroke-dasharray:none}
 .ed{fill:none;stroke:var(--soft);stroke-width:1;opacity:.45}
+.ed.x{opacity:0}
 .ed.up{stroke:var(--req);stroke-width:2;opacity:1}.ed.dn{stroke:var(--lib);stroke-width:2;opacity:1}
-.dim{opacity:.2}.ed.dim{opacity:.07}
+.dim{opacity:.2}.ed.dim{opacity:.05}
 .et{font:12px system-ui,sans-serif;fill:var(--soft)}
+.hr{stroke:var(--rule)}
+#livres{font-size:14px;color:var(--soft);margin:0 0 24px}
+#livres li{margin:2px 0}
 footer{border-top:1px solid var(--rule);padding:12px 0 32px;font-size:14px;color:var(--soft)}
 footer a{color:inherit}
 </style>
 </head>
 <body>
 <header class="w">
-<h1>Pré-requisitos das disciplinas obrigatórias</h1>
-<p>Computação na UFRGS. Cada linha é uma etapa; toque numa disciplina para ver a cadeia dela.</p>
-<nav><a href="#cc" id="t-cc">Ciência da Computação</a><a href="#ec" id="t-ec">Engenharia de Computação</a></nav>
+<h1>Pré-requisitos das disciplinas</h1>
+<p>Computação na UFRGS. Obrigatórias por etapa e, abaixo, as eletivas. Toque numa disciplina para ver a cadeia dela.</p>
+<div class="tools">
+<button type="button" id="t-cc" aria-pressed="false">Ciência da Computação</button>
+<button type="button" id="t-ec" aria-pressed="false">Engenharia de Computação</button>
+<span class="sep"></span>
+<button type="button" id="tgl" aria-pressed="true">Eletivas visíveis</button>
+</div>
 </header>
 <div class="bar"><div class="w">
-<div id="info"></div>
-<p class="leg">Selecionada em preto, <b class="req">o que ela exige</b> e <b class="lib">o que ela libera</b>.<button id="clr" type="button">Limpar</button></p>
+<div><div id="info"></div><p class="leg">Selecionada em preto, <b class="req">o que ela exige</b> e <b class="lib">o que ela libera</b>. Borda tracejada: eletiva.</p></div>
+<button type="button" id="clr">Limpar</button>
 </div></div>
-<main class="w"><div class="scroll"><svg id="g" role="img" aria-label="Pré-requisitos por etapa"></svg></div><p id="nota" class="leg"></p></main>
+<main class="w">
+<div class="scroll"><svg id="g" role="img" aria-label="Pré-requisitos por etapa"></svg></div>
+<p id="nota" class="leg"></p>
+<div id="lv"><h2>Eletivas sem pré-requisito</h2><ul id="livres"></ul></div>
+</main>
 <footer><div class="w" id="fonte"></div></footer>
 <script>
 {
 const C={
-cc:{nome:'Ciência da Computação',cur:'currículo 95',url:'https://www1.ufrgs.br/PortalEnsino/GraduacaoCurriculos/plone.php?r=grade&curso=305&habilitacao=36&curriculo=95',nota:'',D:[
+cc:{nome:'Ciência da Computação',cur:'currículo 95',url:'https://www1.ufrgs.br/PortalEnsino/GraduacaoCurriculos/plone.php?r=grade&curso=305&habilitacao=36&curriculo=95',nota:'',
+D:[
 [1,'INF01087','Intro. à CC','Introdução à Ciência da Computação',[]],
 [1,'INF01202','Algoritmos','Algoritmos e Programação',[]],
 [1,'INF05008','Pens. comput.','Pensamento Computacional',[]],
@@ -95,8 +116,41 @@ cc:{nome:'Ciência da Computação',cur:'currículo 95',url:'https://www1.ufrgs.
 [7,'INF01100','PLN','Processamento de Linguagem Natural',['INF01017']],
 [7,'INF05010','Otim. comb.','Otimização Combinatória',['MAT01355','INF05027','INF05501']],
 [8,'INF99004','Integrador','Projeto Integrador em Computação',['INF99003']],
-[9,'TCC-CIC','TCC','Trabalho de Conclusão de Curso',['INF99004']]]},
-ec:{nome:'Engenharia de Computação',cur:'currículo 207',url:'https://www1.ufrgs.br/PortalEnsino/GraduacaoCurriculos/plone.php?r=grade&curso=318&habilitacao=72&curriculo=207',nota:'Na etapa 8 só há eletivas. Probabilidade e Estatística pode ser cursada como MAT02219 ou MAT02050 (EAD).',D:[
+[9,'TCC-CIC','TCC','Trabalho de Conclusão de Curso',['INF99004']]],
+E:[
+['ECO02254','ECONOMIA A',[]],['EDU03071','LÍNGUA BRASILEIRA DE SINAIS (LIBRAS)',[]],
+['INF01001','ESPECIFICAÇÃO FORMAL',['INF05501']],['INF01002','SERVIÇOS AVANÇADOS EM REDES DE COMPUTADORES',['INF01084']],
+['INF01005','COMUNICAÇÃO DE DADOS E TECNOLOGIAS DE REDES EMERGENTES',['INF01084']],['INF01006','PROJETO DE BANCO DE DADOS',['INF01145']],
+['INF01009','COMPUTAÇÃO GRÁFICA II',['INF01047']],['INF01014','SISTEMAS DE BANCO DE DADOS DISTRIBUÍDOS',['INF01145']],
+['INF01015','GERÊNCIA E APLICAÇÕES EM REDES',['INF01084']],['INF01016','GERÊNCIA E ADMINISTRAÇÃO DE PROJETOS',['INF01127']],
+['INF01018','SISTEMAS OPERACIONAIS DISTRIBUÍDOS E DE REDES',['INF01085']],['INF01021','PROJETO DE HIPERDOCUMENTOS',['INF01145']],
+['INF01023','ARQUITETURA E DESEMPENHO DE BANCO DE DADOS',['INF01145']],['INF01030','VISÃO COMPUTACIONAL II',['INF01046']],
+['INF01034','ROBÓTICA MÓVEL INTELIGENTE',['INF01120','MAT02219','INF05027']],['INF01037','COMPUTAÇÃO EVOLUTIVA',['INF01048']],
+['INF01038','SISTEMAS ESPECIALISTAS',['INF01048']],['INF01039','HISTÓRIA DA COMPUTAÇÃO',[]],
+['INF01049','INTRODUÇÃO À PESQUISA EM INFORMÁTICA',[]],['INF01056','DESAFIOS DE PROGRAMAÇÃO',['INF01120','INF05028']],
+['INF01059','SISTEMAS EMBARCADOS: FUNDAMENTOS E ARQUITETURAS',['INF01086','INF01142']],
+['INF01081','APRENDIZADO PROFUNDO PARA COMPUTAÇÃO VISUAL',['MAT01355','INF01202','MAT01354','MAT02219']],
+['INF01082','LABORATÓRIO DE REDES DE COMPUTADORES',['INF01075']],['INF01089','PROCESSAMENTO DE IMAGENS II',['MAT02219','INF01046']],
+['INF01090','CIÊNCIA DE DADOS',['INF01203','MAT02219']],['INF01091','COMPUTAÇÃO DE ALTO DESEMPENHO',['INF01008']],
+['INF01092','APRENDIZADO PROFUNDO',['INF01017']],['INF01093','VISUALIZAÇÃO II',['INF01047']],
+['INF01094','SOFTWARE DE ALTO DESEMPENHO',['INF01008']],['INF01095','NOVAS ABORDAGENS DE BANCO DE DADOS',['INF01145']],
+['INF01096','RECUPERAÇÃO DE INFORMAÇÃO',['INF01203']],['INF01097','SEGURANÇA DE REDES DE COMPUTADORES E SISTEMAS DISTRIBUÍDOS',['INF01045']],
+['INF01098','REALIDADE VIRTUAL AUMENTADA E MISTA',['INF01047','INF01043']],['INF01099','DESENVOLVIMENTO DE APLICAÇÕES WEB',['INF01145','INF01127','INF01203']],
+['INF01112','ARQUITETURA E ORGANIZAÇÃO DE COMPUTADORES II',['INF01075']],['INF01121','MODELOS DE LINGUAGEM DE PROGRAMAÇÃO',['INF01120']],
+['INF01124','CLASSIFICAÇÃO E PESQUISA DE DADOS',['INF01203']],['INF01140','COMPUTADOR E SOCIEDADE',[]],
+['INF01146','AVALIAÇÃO DE DESEMPENHO',['MAT02219']],['INF01175','SISTEMAS DIGITAIS PARA COMPUTADORES A',['INF01086']],
+['INF01185','CONCEPÇÃO DE CIRCUITOS INTEGRADOS I',['INF01086']],['INF01191','ARQUITETURAS AVANÇADAS DE COMPUTADORES',['INF01113']],
+['INF01205','CAD PARA SISTEMAS DIGITAIS',['INF01203','INF01175']],['INF01209','FUNDAMENTOS DE TOLERÂNCIA A FALHAS',['INF01142']],
+['INF01213','FOTOGRAFIA COMPUTACIONAL',['INF01046']],['INF01214','TESTE DE SOFTWARE',['INF01127']],
+['INF01215','MÉTODOS ÁGEIS',['INF01127']],['INF01216','MODELAGEM E GERENCIAMENTO DE PROCESSOS DE NEGÓCIO',['INF01127']],
+['INF01217','TENDÊNCIAS EM ENGENHARIA DE SOFTWARE',['INF01127']],['INF05001','LABORATÓRIO DE PROGRAMAÇÃO EM LÓGICA',['INF01048']],
+['INF05003','TEORIA DA COMPUTAÇÃO DISTRIBUÍDA',['INF05006']],['INF05004','INTELIGÊNCIA ARTIFICIAL AVANÇADA',['INF01048']],
+['INF05006','CATEGORIAS COMPUTACIONAIS',['INF05501']],['INF05018','BIOLOGIA COMPUTACIONAL',['INF01202']],
+['INF05019','AGENTES AUTÔNOMOS E SISTEMAS MULTIAGENTES',['INF01048']],['INT00003','INTRODUÇÃO AO EMPREENDEDORISMO E INOVAÇÃO',['INF99003']],
+['LET02720','INGLÊS INSTRUMENTAL PARA PROCESSAMENTO DE DADOS I',[]]],
+T:'INF01050 INF01053 INF01054 INF01055 INF01060 INF01061 INF01062 INF01063 INF01064 INF01065 INF01066 INF01067 INF01068 INF01069 INF01070 INF01071 INF01072 INF01076 INF01077 INF01078 INF01079 INF01080 INF01179 INF01182 INF01188 INF01198 INF01218 INF01219 INF01220 INF05009 INF05011 INF05012 INF05013 INF05014 INF05015 INF05020 INF05021 INF05022 INF05023 INF05024 INF05025 INF05030 INF05031 INF05032 INF05033 INF05034 INF05504 INF05505'},
+ec:{nome:'Engenharia de Computação',cur:'currículo 207',url:'https://www1.ufrgs.br/PortalEnsino/GraduacaoCurriculos/plone.php?r=grade&curso=318&habilitacao=72&curriculo=207',nota:'Na etapa 8 só há eletivas. Probabilidade e Estatística pode ser cursada como MAT02219 ou MAT02050 (EAD). As eletivas incluem as atividades adicionais do currículo.',
+D:[
 [1,'ECP99002','Intro. Eng. C.','Introdução à Engenharia de Computação',[]],
 [1,'FIS01181','Física I','Física I-C',[]],
 [1,'INF01202','Algoritmos','Algoritmos e Programação',[]],
@@ -132,44 +186,105 @@ ec:{nome:'Engenharia de Computação',cur:'currículo 207',url:'https://www1.ufr
 [7,'INF01194','Proj. CI II','Concepção de Circuitos Integrados II',['INF01185','INF01175']],
 [9,'ECP99001','Proj. final','Projeto de Final de Curso de Engenharia de Computação',[]],
 [9,'TG1-ECP','TG I','Trabalho de Graduação I',[]],
-[10,'TG2-ECP','TG II','Trabalho de Graduação II',['ECP99001','TG1-ECP']]]}};
+[10,'TG2-ECP','TG II','Trabalho de Graduação II',['ECP99001','TG1-ECP']]],
+E:[
+['EDU03071','LÍNGUA BRASILEIRA DE SINAIS (LIBRAS)',[]],['ENG04057','TESTE DE SISTEMAS ELETRÔNICOS',['INF01185','INF01113']],
+['ENG04063','DISPOSITIVOS SEMICONDUTORES',['INF01185','ENG04010']],['ENG04434','PRINCÍPIOS DE COMUNICAÇÃO',['ENG04077','ENG10017','ENG04010']],
+['ENG04477','PROCESSAMENTO DIGITAL DE SINAIS',['ENG10032','ENG10017']],['INF01032','EMPREENDIMENTO EM INFORMÁTICA',[]],
+['INF01059','SISTEMAS EMBARCADOS: FUNDAMENTOS E ARQUITETURAS',['INF01086','INF01142']],['INF01145','BANCOS DE DADOS',['INF01203']],
+['INF01213','FOTOGRAFIA COMPUTACIONAL',['INF01046']],['ADM01134','ADMINISTRAÇÃO E FINANÇAS',[]],
+['ENG04457','INSTRUMENTAÇÃO A',['ENG04077','MAT02219']],['ENG04476','MICROPROCESSADORES II',['ENG10032']],
+['ENG10018','SISTEMAS DE CONTROLE II',['ENG10004']],['ENG10019','SISTEMAS DE CONTROLE DIGITAIS',['ENG10004']],
+['ENG10051','DINÂMICA E CONTROLE DE ROBÔS',['ENG10026','ENG10004']],['ENG10052','LABORATÓRIO DE ROBÓTICA',['ENG10026']],
+['HUM04020','SOCIEDADE DA INFORMAÇÃO',[]],['INF01005','COMUNICAÇÃO DE DADOS E TECNOLOGIAS DE REDES EMERGENTES',['INF01084']],
+['INF01034','ROBÓTICA MÓVEL INTELIGENTE',['INF01120','MAT02219','INF05027']],['INF01045','CIBERSEGURANÇA',['MAT01375','MAT02219']],
+['INF01205','CAD PARA SISTEMAS DIGITAIS',['INF01203','INF01175']],['ECO02254','ECONOMIA A',[]],
+['ENG04055','CIRCUITOS INTEGRADOS ANALÓGICOS',['INF01185']],['ENG04061','CIRCUITOS ELETRÔNICOS INTEGRADOS',['ENG04078','ENG04010']],
+['ENG10005','LABORATÓRIO DE CONTROLE',['ENG10004']],['ENG10026','ROBÓTICA A',['ENG10032','ENG10017']],
+['INF01002','SERVIÇOS AVANÇADOS EM REDES DE COMPUTADORES',['INF01084']],['INF01008','PROGRAMAÇÃO PARALELA',['INF01142']],
+['INF01017','APRENDIZADO DE MÁQUINA',['MAT01355','MAT01354','INF01203','MAT02219']],
+['INF01046','PROCESSAMENTO DE IMAGENS E VISÃO COMPUTACIONAL I',['MAT01355','MAT01354','INF01203']],
+['INF01083','LINGUAGENS DE PROGRAMAÇÃO II',['INF01075','INF05029']],['ENG04078','CIRCUITOS ELETRÔNICOS II',['ENG10002','ENG04077']],
+['ENG10004','SISTEMAS DE CONTROLE I - B',['ENG10017']],['ENG10032','MICROCONTROLADORES',['INF01075','ENG04077']],
+['INF01001','ESPECIFICAÇÃO FORMAL',['INF05035']],['INF01047','COMPUTAÇÃO GRÁFICA E VISUALIZAÇÃO I',['MAT01355','MAT01354','INF01203']],
+['INF01191','ARQUITETURAS AVANÇADAS DE COMPUTADORES',['INF01113']],['INF01209','FUNDAMENTOS DE TOLERÂNCIA A FALHAS',['INF01142']],
+['INF05029','LINGUAGENS DE PROGRAMAÇÃO I',['INF01203','INF05035']],['MAT01169','CÁLCULO NUMÉRICO',['MAT01167','INF01203']],
+['ENG10017','SISTEMAS E SINAIS',['MAT01168']],['INF01048','INTELIGÊNCIA ARTIFICIAL',['MAT02219','INF05027']],
+['INF01049','INTRODUÇÃO À PESQUISA EM INFORMÁTICA',[]],['INF01146','AVALIAÇÃO DE DESEMPENHO',['MAT02219']],
+['ENG04038','ELETRÔNICA III',['ENG04078','ENG10017']],['ENG04064','PROJETO DE SISTEMAS DE RF INTEGRADOS',['ENG04078','ENG04055','ENG04010','INF01185']],
+['ENG04065','PROJETO DE SISTEMAS ANALÓGICOS E MISTOS INTEGRADOS',['ENG04078','ENG04055','INF01185']],
+['ENG10054','ROBÓTICA MÓVEL',['INF01120','MAT02219','ENG10017']],['ENG10055','SISTEMAS DE TEMPO REAL I',['INF01113']],
+['INF01015','GERÊNCIA E APLICAÇÕES EM REDES',['INF01084']],['INF01018','SISTEMAS OPERACIONAIS DISTRIBUÍDOS E DE REDES',['INF01085']],
+['INF01030','VISÃO COMPUTACIONAL II',['INF01046']],
+['INF01081','APRENDIZADO PROFUNDO PARA COMPUTAÇÃO VISUAL',['MAT01355','INF01202','MAT01354','MAT02219']],
+['INF01107','INTRODUÇÃO À ARQUITETURA DE COMPUTADORES',[]],['INF01112','ARQUITETURA E ORGANIZAÇÃO DE COMPUTADORES II',['INF01075']],
+['INF01121','MODELOS DE LINGUAGEM DE PROGRAMAÇÃO',['INF05027']],['INF01216','MODELAGEM E GERENCIAMENTO DE PROCESSOS DE NEGÓCIO',['INF01127']],
+['INF05028','PROJETO E ANÁLISE DE ALGORITMOS II',['INF05027']],['INF05512','TEORIA DOS GRAFOS E ANÁLISE COMBINATÓRIA',['MAT01375']],
+['INF05515','COMPLEXIDADE DE ALGORITMOS B',['INF05027','INF05035']]],
+T:'INF05026 ENG04034 INF01053 INF05025 ENG04041 INF01050 INF05024 ENG10056 ENG10057 ENG10058 INF01054 INF01055 INF01063 INF01076 INF01077 INF01078 INF01079 INF01080 INF05009 INF05013 INF05030 INF05031 INF05032 INF05033 INF05034'}};
+const ROM=/^(i{1,3}|iv|v|vi{1,3}|ix|x{1,3}|xi{1,3}|xiv|xv|xvi{1,3}|xix|xx|xx[iv]+|xxx[iv]*|xl[iv]*|xlv[i]*|a|b|c|rf|cad|ui)$/i;
+const nice=s=>s.toLowerCase().split(/\s+/).map((w,i)=>{const bare=w.replace(/[():,]/g,'');if(bare==='libras')return w.replace('libras','Libras');if(ROM.test(bare)&&(i>0))return w.toUpperCase();return i===0?w[0].toUpperCase()+w.slice(1):w}).join(' ');
+const wrap=(s,n)=>{const out=[''];for(const w of s.split(' ')){const l=out[out.length-1];if(!l)out[out.length-1]=w;else if((l+' '+w).length<=n)out[out.length-1]=l+' '+w;else out.push(w)}if(out.length>2){out.length=2;out[1]=out[1].slice(0,n-1)+'…'}return out};
 const NS='http://www.w3.org/2000/svg',g=document.getElementById('g'),info=document.getElementById('info');
-const W=104,H=50,P=113,RY=90,Y0=22,IDLE='Nenhuma disciplina selecionada.';
+const W=104,H=50,HE=56,P=113,RY=90,RE=74,Y0=22,IDLE='Nenhuma disciplina selecionada.';
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
 const code=c=>c.includes('-')?'Trabalho':c;
-let D,by,nodes,edges,cur;
-function draw(key){
-const c=C[key];D=c.D;by={};nodes={};edges=[];cur=null;g.textContent='';
-const rows={};D.forEach(d=>{by[d[1]]=d;(rows[d[0]]=rows[d[0]]||[]).push(d[1])});
+let key='cc',showE=true,N,nodes,edges,cur;
+function draw(){
+const c=C[key];N={};nodes={};edges=[];cur=null;g.textContent='';
+c.D.forEach(d=>N[d[1]]={id:d[1],et:d[0],lab:d[2],nome:d[3],p:d[4],el:false});
+const withP=c.E.filter(e=>e[2].length),noP=c.E.filter(e=>!e[2].length);
+if(showE)withP.forEach(e=>N[e[0]]={id:e[0],nome:nice(e[1]),p:[...new Set(e[2])].filter(x=>x!==e[0]),el:true});
+const rows={};c.D.forEach(d=>(rows[d[0]]=rows[d[0]]||[]).push(d[1]));
 const ets=Object.keys(rows).map(Number).sort((a,b)=>a-b),pos={};
-ets.forEach((e,ri)=>{const r=rows[e],x0=(680-(r.length*P-(P-W)))/2;r.forEach((id,i)=>pos[id]={x:x0+i*P,y:Y0+ri*RY})});
-g.setAttribute('viewBox',`0 0 680 ${Y0+ets.length*RY-20}`);
+ets.forEach((e,ri)=>{const r=rows[e],x0=(680-(r.length*P-(P-W)))/2;r.forEach((id,i)=>pos[id]={x:x0+i*P,y:Y0+ri*RY,h:H})});
+let y=Y0+ets.length*RY;
 const eg=mk('g',{},g),lg=mk('g',{},g),ng=mk('g',{},g);
 ets.forEach((e,ri)=>mk('text',{x:2,y:Y0+ri*RY-7,'class':'et'},lg).textContent='Etapa '+e);
-D.forEach(d=>d[4].forEach(p=>{const a=pos[p],b=pos[d[1]],x1=a.x+W/2,y1=a.y+H,x2=b.x+W/2,y2=b.y,m=Math.min(60,(y2-y1)/2);
-edges.push({f:p,t:d[1],el:mk('path',{d:`M${x1} ${y1}C${x1} ${y1+m},${x2} ${y2-m},${x2} ${y2}`,'class':'ed'},eg)})}));
-D.forEach(d=>{const p=pos[d[1]],n=mk('g',{'class':'nd',tabindex:0,role:'button','aria-label':d[3]},ng);
-mk('rect',{x:p.x,y:p.y,width:W,height:H,rx:3},n);
-mk('text',{x:p.x+W/2,y:p.y+19,'text-anchor':'middle','dominant-baseline':'central','class':'a'},n).textContent=d[2];
-mk('text',{x:p.x+W/2,y:p.y+35,'text-anchor':'middle','dominant-baseline':'central','class':'b'},n).textContent=code(d[1]);
-n.addEventListener('click',()=>sel(d[1]));n.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();sel(d[1])}});nodes[d[1]]=n});
+if(showE){
+const dep={},depth=id=>{if(id in dep)return dep[id];dep[id]=0;const n=N[id];return dep[id]=n&&n.el?1+Math.max(-1,...n.p.filter(p=>N[p]&&N[p].el).map(depth)):-1};
+const els=Object.values(N).filter(n=>n.el).sort((a,b)=>depth(a.id)-depth(b.id)||a.nome.localeCompare(b.nome,'pt'));
+mk('line',{x1:0,x2:680,y1:y-18,y2:y-18,'class':'hr'},lg);
+mk('text',{x:2,y:y+2,'class':'et'},lg).textContent='Eletivas com pré-requisito ('+els.length+'), ordenadas pela profundidade da cadeia';
+y+=24;let row=[],lastD=null;
+const flush=()=>{const x0=(680-(row.length*P-(P-W)))/2;row.forEach((id,i)=>pos[id]={x:x0+i*P,y,h:HE});y+=RE;row=[]};
+els.forEach(n=>{const d=depth(n.id);if(row.length===6||(row.length&&d!==lastD))flush();row.push(n.id);lastD=d});if(row.length)flush();
+}
+g.setAttribute('viewBox',`0 0 680 ${y-10}`);
+Object.values(N).forEach(n=>n.p.forEach(p=>{if(!pos[p])return;const a=pos[p],b=pos[n.id],x1=a.x+W/2,y1=a.y+a.h,x2=b.x+W/2,y2=b.y,m=Math.max(20,Math.min(60,(y2-y1)/2));
+const el=n.el||N[p].el;edges.push({f:p,t:n.id,el,e:mk('path',{d:`M${x1} ${y1}C${x1} ${y1+m},${x2} ${y2-m},${x2} ${y2}`,'class':'ed'+(el?' x':'')},eg)})}));
+Object.values(N).forEach(n=>{const p=pos[n.id],gg=mk('g',{'class':'nd'+(n.el?' el':''),tabindex:0,role:'button','aria-label':n.nome},ng);
+mk('title',{},gg).textContent=n.nome;
+mk('rect',{x:p.x,y:p.y,width:W,height:p.h,rx:3},gg);
+if(n.el){const ls=wrap(n.nome,16);ls.forEach((l,i)=>mk('text',{x:p.x+W/2,y:p.y+(ls.length===1?19:13+i*14),'text-anchor':'middle','dominant-baseline':'central','class':'e'},gg).textContent=l);
+mk('text',{x:p.x+W/2,y:p.y+43,'text-anchor':'middle','dominant-baseline':'central','class':'b'},gg).textContent=n.id}
+else{mk('text',{x:p.x+W/2,y:p.y+19,'text-anchor':'middle','dominant-baseline':'central','class':'a'},gg).textContent=n.lab;
+mk('text',{x:p.x+W/2,y:p.y+35,'text-anchor':'middle','dominant-baseline':'central','class':'b'},gg).textContent=code(n.id)}
+gg.addEventListener('click',()=>sel(n.id));gg.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();sel(n.id)}});nodes[n.id]=gg});
 info.textContent=IDLE;
 document.getElementById('nota').textContent=c.nota;
+const lv=document.getElementById('livres');lv.textContent='';document.getElementById('lv').hidden=!showE;
+noP.map(e=>nice(e[1])+' ('+e[0]+')').sort((a,b)=>a.localeCompare(b,'pt')).forEach(t=>{const li=document.createElement('li');li.textContent=t;lv.appendChild(li)});
+const li=document.createElement('li');li.textContent=`Tópicos especiais, de conteúdo variável: ${c.T.split(' ').length} disciplinas (${c.T.split(' ').join(', ')}).`;lv.appendChild(li);
 const f=document.getElementById('fonte');f.textContent='Fonte: grade curricular da UFRGS, '+c.nome+', '+c.cur+', período 2026/2 (';
-const a=document.createElement('a');a.href=c.url;a.textContent='portal de currículos';f.append(a,'). Eletivas não aparecem. Confira com a Comissão de Graduação antes da matrícula.');
-for(const k in C){const t=document.getElementById('t-'+k);k===key?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current')}
+const a=document.createElement('a');a.href=c.url;a.textContent='portal de currículos';f.append(a,'). Confira com a Comissão de Graduação antes da matrícula.');
+for(const k in C)document.getElementById('t-'+k).setAttribute('aria-pressed',k===key);
+const t=document.getElementById('tgl');t.setAttribute('aria-pressed',showE);t.textContent=showE?'Eletivas visíveis':'Eletivas escondidas';
 document.title='Pré-requisitos: '+c.nome+' (UFRGS)';
 }
-const anc=c=>{const s=new Set(),st=[c];while(st.length)by[st.pop()][4].forEach(p=>{if(!s.has(p)){s.add(p);st.push(p)}});return s};
-const des=c=>{const s=new Set(),st=[c];while(st.length){const x=st.pop();D.forEach(d=>{if(d[4].includes(x)&&!s.has(d[1])){s.add(d[1]);st.push(d[1])}})}return s};
-function clear(){cur=null;for(const k in nodes)nodes[k].setAttribute('class','nd');edges.forEach(e=>e.el.setAttribute('class','ed'));info.textContent=IDLE}
+const anc=c=>{const s=new Set(),st=[c];while(st.length)N[st.pop()].p.forEach(p=>{if(N[p]&&!s.has(p)){s.add(p);st.push(p)}});return s};
+const des=c=>{const s=new Set(),st=[c],all=Object.values(N);while(st.length){const x=st.pop();all.forEach(n=>{if(n.p.includes(x)&&!s.has(n.id)){s.add(n.id);st.push(n.id)}})}return s};
+function clear(){cur=null;for(const k in nodes)nodes[k].setAttribute('class','nd'+(N[k].el?' el':''));edges.forEach(e=>e.e.setAttribute('class','ed'+(e.el?' x':'')));info.textContent=IDLE}
 function sel(c){if(cur===c)return clear();cur=c;const A=anc(c),S=des(c);
-for(const k in nodes)nodes[k].setAttribute('class','nd'+(k===c?' me':A.has(k)?' up':S.has(k)?' dn':' dim'));
-edges.forEach(e=>{const up=A.has(e.f)&&(A.has(e.t)||e.t===c),dn=S.has(e.t)&&(S.has(e.f)||e.f===c);e.el.setAttribute('class','ed'+(up?' up':dn?' dn':' dim'))});
-const d=by[c];info.textContent='';const b=document.createElement('strong');b.textContent=d[3];
-info.append(b,`, etapa ${d[0]}. Exige: ${d[4].length?d[4].map(p=>by[p][3]).join(', '):'nada'}. Libera ${S.size} disciplina${S.size===1?'':'s'} adiante.`)}
+for(const k in nodes)nodes[k].setAttribute('class','nd'+(N[k].el?' el':'')+(k===c?' me':A.has(k)?' up':S.has(k)?' dn':' dim'));
+edges.forEach(e=>{const up=A.has(e.f)&&(A.has(e.t)||e.t===c),dn=S.has(e.t)&&(S.has(e.f)||e.f===c);e.e.setAttribute('class','ed'+(up?' up':dn?' dn':e.el?' x':' dim'))});
+const n=N[c];info.textContent='';const b=document.createElement('strong');b.textContent=n.nome;
+const ob=[...S].filter(k=>!N[k].el).length,el=S.size-ob;
+info.append(b,` (${code(c)}${n.el?', eletiva':', etapa '+n.et}). Exige: ${n.p.length?n.p.map(p=>N[p]?N[p].nome:p).join(', '):'nada'}. Libera ${ob} obrigatória${ob===1?'':'s'}${showE?` e ${el} eletiva${el===1?'':'s'}`:''}.`)}
 document.getElementById('clr').addEventListener('click',clear);
-const route=()=>draw(location.hash==='#ec'?'ec':'cc');
+document.getElementById('tgl').addEventListener('click',()=>{showE=!showE;draw()});
+for(const k in C)document.getElementById('t-'+k).addEventListener('click',()=>{location.hash=k});
+const route=()=>{key=location.hash==='#ec'?'ec':'cc';draw()};
 addEventListener('hashchange',route);route();
 }
 </script>
